@@ -8,7 +8,14 @@ const LINE =
   "Spend $25 on a squeegee kit, clean storefront windows at $30 a shop \u2014 10 shops in 7 days is $300; if shops say no, wash trash cans at $15 a pair with the same kit.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const out = process.argv[2] ?? join(outDir, "entry.txt");
+// argv[2] may name the output file itself or the directory to write into.
+const arg = process.argv[2];
+const out =
+  arg === undefined
+    ? join(outDir, "entry.txt")
+    : arg.endsWith(".txt")
+      ? arg
+      : join(arg, "entry.txt");
 mkdirSync(dirname(out), { recursive: true });
 
 // Guard: never write a BOM; the gate counts raw UTF-8 characters.
